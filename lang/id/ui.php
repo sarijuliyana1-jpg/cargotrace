@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'leg' => 'Ruas',
+    'fill_location' => 'Isi nama, kota, dan negara terlebih dahulu.',
+    'searching' => 'Mencari…',
+    'no_coordinates' => 'Koordinat tidak ditemukan. Anda bisa mengetiknya manual.',
+    'found' => 'Ditemukan',
+    'geocode_down' => 'Layanan geocoding sedang tidak tersedia. Anda bisa mengetik koordinat manual.',
+    'temperature' => 'Suhu',
+    'wind' => 'Angin',
+    'precipitation' => 'Curah hujan',
+    'weather_down' => 'Data cuaca saat ini tidak tersedia.',
+    'map_empty' => 'Belum ada koordinat tersimpan, jadi belum ada yang bisa ditampilkan di peta.',
+    'status' => 'Status',
+    'time' => 'Waktu',
+    'location' => 'Lokasi',
+    'type' => 'Jenis',
+    'delayed' => 'Terlambat',
+    'mode' => 'Moda',
+    'track' => 'Lacak',
+    'details' => 'Detail',
+    'map_active' => 'pengiriman aktif di peta',
+    'map_hint' => 'Klik rute atau penanda untuk melihat detail.',
+    'map_none' => 'Tidak ada pengiriman aktif berkoordinat untuk filter ini.',
+    'today' => 'Hari ini',
+    'rain' => 'Hujan',
+];
