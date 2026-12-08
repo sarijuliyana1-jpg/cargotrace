@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 /**
  * Current weather plus a 5-day forecast at a coordinate (Open-Meteo, no API key needed).
@@ -32,16 +33,22 @@ class WeatherService
 
             $response = Http::timeout($cfg['timeout'])->acceptJson()->get($cfg['url'], $params);
         } catch (\Throwable $e) {
+            Log::warning('WEATHER_DEBUG exception: ' . $e->getMessage(), ['url' => $cfg['url'] ?? null]);
             report($e);
             return $this->failure('The weather service did not respond in time. Please try again later.', 503);
         }
 
         if (!$response->successful()) {
+            Log::warning('WEATHER_DEBUG provider status ' . $response->status(), [
+                'url' => $cfg['url'] ?? null,
+                'body' => substr($response->body(), 0, 300),
+            ]);
             return $this->failure('The weather provider returned an error.', 502);
         }
 
         $current = $response->json('current');
         if (empty($current) || !isset($current['temperature_2m'])) {
+            Log::warning('WEATHER_DEBUG no current data', ['body' => substr($response->body(), 0, 300)]);
             return $this->failure('No weather data is available for this location.', 404);
         }
 
