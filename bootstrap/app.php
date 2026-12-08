@@ -21,6 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Web berjalan di belakang proxy HTTPS milik hosting, jadi percaya header X-Forwarded-*
+        // supaya URL yang dibuat Laravel memakai https://.
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias(['role' => EnsureRole::class]);
         $middleware->web(append: [SetLocale::class]);
     })
